@@ -38,7 +38,7 @@ secure-e-voting/
 
 ### 1. Clone
 ```bash
-git clone https://github.com/Advithrai/secure-e-voting.git
+git clone https://github.com/<your-username>/secure-e-voting.git
 cd secure-e-voting
 ```
 
@@ -99,6 +99,12 @@ The app runs at `http://localhost:5173`.
 
 > Note: uploaded candidate photos are stored on the server disk, which is wiped on redeploy on most free hosts. For production, use persistent storage or a service like Cloudinary, or paste image URLs instead.
 
+## Live Demo
+- Frontend: https://secure-e-voting-zeta.vercel.app
+- API health check: https://secure-e-voting-we3i.onrender.com/api/health
+
+> The backend runs on a free tier and sleeps when idle, so the first request can take up to ~50 seconds.
+
 ## Documentation
 
 - [Detailed guide](docs/DETAILED_GUIDE.md): architecture, user flows, API reference
@@ -106,4 +112,4 @@ The app runs at `http://localhost:5173`.
 
 ## Author
 
-**Advith rai**,**Krithi G Rao**,**Hridya Harindran k**
+**Krithi G Rao**

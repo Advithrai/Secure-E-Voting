@@ -42,9 +42,7 @@ const AdminSetupPage = () => {
 
     setLoading(true);
     try {
-      console.log('Attempting admin creation with:', formData);
       const res = await api.post('/admin-auth/create', formData);
-      console.log('Admin creation response:', res.data);
       toast.success('Admin account created successfully! You can now login.');
       navigate('/admin-login');
     } catch (error) {

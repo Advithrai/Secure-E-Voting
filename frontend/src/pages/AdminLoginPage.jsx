@@ -29,9 +29,7 @@ const AdminLoginPage = () => {
 
     setLoading(true);
     try {
-      console.log('Attempting admin login with:', formData);
       const res = await api.post('/admin-auth/login', formData);
-      console.log('Admin login response:', res.data);
       
       // Store admin token and user info
       setToken(res.data.token);
