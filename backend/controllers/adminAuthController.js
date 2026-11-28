@@ -3,22 +3,27 @@ const jwt = require('jsonwebtoken');
 const { validationResult } = require('express-validator');
 const User = require('../models/User');
 
-// Create default admin user if none exists
+// Optionally seed a first admin from environment variables.
+// Skipped unless DEFAULT_ADMIN_EMAIL and DEFAULT_ADMIN_PASSWORD are both set.
+// Otherwise create the first admin through the /admin-setup page.
 const createDefaultAdmin = async () => {
+  const email = process.env.DEFAULT_ADMIN_EMAIL;
+  const password = process.env.DEFAULT_ADMIN_PASSWORD;
+  if (!email || !password) return;
   try {
     const adminExists = await User.findOne({ isAdmin: true });
     if (!adminExists) {
-      const hashedPassword = await bcrypt.hash('admin123456', 12);
+      const hashedPassword = await bcrypt.hash(password, 12);
       const defaultAdmin = new User({
         name: 'Default Admin',
         rollNumber: 'ADMIN001',
-        email: 'admin@nmamit.in',
+        email,
         password: hashedPassword,
         isAdmin: true,
         isVerified: true
       });
       await defaultAdmin.save();
-      console.log('Default admin user created: admin@nmamit.in / admin123456');
+      console.log('Default admin user created from environment variables');
     }
   } catch (error) {
     console.error('Error creating default admin:', error);
