@@ -38,7 +38,7 @@ secure-e-voting/
 
 ### 1. Clone
 ```bash
-git clone https://github.com/<your-username>/secure-e-voting.git
+git clone https://github.com/Advithrai/secure-e-voting.git
 cd secure-e-voting
 ```
 
@@ -106,4 +106,4 @@ The app runs at `http://localhost:5173`.
 
 ## Author
 
-**Krithi G Rao**
+**Advith rai**,**Krithi G Rao**,**Hridya Harindran k**
